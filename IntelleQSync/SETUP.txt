@@ -1,0 +1,70 @@
+INTELLEQ TO AKAMAI SYNC - SETUP INSTRUCTIONS
+============================================
+
+Copy this entire folder (C:\IntelleQSync) to the 24/7 computer.
+
+STEP 1: INSTALL PYTHON
+----------------------
+1. Download Python 3.10+ from https://www.python.org/downloads/
+2. Run the installer
+3. IMPORTANT: Check "Add Python to PATH" checkbox!
+4. Click "Install Now"
+5. Verify: Open Command Prompt, type: python --version
+
+STEP 2: INSTALL DEPENDENCIES
+----------------------------
+Open Command Prompt and run:
+
+    cd C:\IntelleQSync
+    pip install -r requirements.txt
+
+STEP 3: CONFIGURE POWER SETTINGS
+--------------------------------
+1. Open Settings > System > Power & sleep
+2. Set "When plugged in, put my device to sleep after" to NEVER
+3. Screen can turn off - that's OK
+
+STEP 4: CALIBRATE SCREEN COORDINATES
+------------------------------------
+1. Open Akamai PM and log in
+2. Navigate to Appointments view
+3. Make sure window is MAXIMIZED
+4. Run:
+
+    cd C:\IntelleQSync
+    python calibrate.py
+
+5. Follow the prompts to click on UI elements
+
+STEP 5: TEST THE SYNC
+---------------------
+1. Keep Akamai PM open and logged in
+2. Run:
+
+    python akamai_sync.py
+
+3. Create a test appointment in IntelleQ
+4. Watch it appear in Akamai within 30 seconds
+5. Press Ctrl+C to stop
+
+STEP 6: SET UP AUTO-START
+-------------------------
+1. Press Win+R, type: taskschd.msc
+2. Click "Create Basic Task..."
+3. Name: "IntelleQ Akamai Sync"
+4. Trigger: "When the computer starts"
+5. Action: "Start a program"
+6. Program: C:\IntelleQSync\start_sync.bat
+7. Check "Run with highest privileges"
+8. Finish
+
+TROUBLESHOOTING
+---------------
+- Logs are in: C:\IntelleQSync\logs\sync.log
+- If coordinates are wrong: Run calibrate.py again
+- If Akamai is not found: Make sure Akamai PM is open
+- Move mouse to corner to trigger FAILSAFE stop
+
+CONTACT
+-------
+For help, contact your system administrator.
